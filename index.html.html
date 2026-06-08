@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Western Delight Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Western <span>Delight</span> Café</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#special">Special</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#combos">Combos</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode"></button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#special" onclick="closeMobileNav()">Today's Special</a>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#combos" onclick="closeMobileNav()">Combos</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Ipoh, Malaysia · Est. 2020</div>
+    <h1 class="hero-title">
+      Western Delight
+      <span class="line2">Café</span>
+    </h1>
+    <p class="hero-sub">Fresh, Tasty and Affordable Western Cuisine — crafted with quality ingredients in a warm, friendly environment.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn-outline-light">Find Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label">Menu Items</span></div>
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Combo Deals</span></div>
+      <div class="stat-item"><span class="stat-num">RM3.50+</span><span class="stat-label">Starting From</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY'S SPECIAL -->
+<section id="special">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Limited Time</span>
+    <h2 class="section-title">Today's <em>Special</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="special-card reveal">
+    <div class="special-img">
+      <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=700&q=80" alt="Grilled Chicken Steak Combo" loading="lazy"/>
+      <div class="special-img-overlay"></div>
+    </div>
+    <div class="special-body">
+      <span class="special-badge">🔥 Today's Special</span>
+      <h3 class="special-name">Grilled Chicken Steak Combo</h3>
+      <p class="special-desc">Served with golden fries, fresh garden salad, and a refreshing iced lemon tea. The perfect all-in-one Western meal.</p>
+      <div class="special-price">RM15.00 <small>/ combo</small></div>
+      <button class="btn-primary" onclick="showOrderModal('Grilled Chicken Steak Combo')">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">What We Serve</span>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Chicken Chop" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Chicken Chop</h3>
+        <p class="card-desc">Crispy fried chicken served with golden fries and our signature house sauce.</p>
+        <div class="card-footer">
+          <span class="card-price">RM12.00</span>
+          <button class="order-btn" onclick="showOrderModal('Chicken Chop')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1504973960431-1c467e159aa4?w=600&q=80" alt="Lamb Chop" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Lamb Chop</h3>
+        <p class="card-desc">Juicy grilled lamb served with aromatic black pepper sauce and fresh herbs.</p>
+        <div class="card-footer">
+          <span class="card-price">RM18.00</span>
+          <button class="order-btn" onclick="showOrderModal('Lamb Chop')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1544982503-9f984c14501a?w=600&q=80" alt="Fish and Chips" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Fish &amp; Chips</h3>
+        <p class="card-desc">Crispy battered fish fillet served with golden fries and a wedge of lemon.</p>
+        <div class="card-footer">
+          <span class="card-price">RM14.00</span>
+          <button class="order-btn" onclick="showOrderModal('Fish & Chips')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&q=80" alt="Spaghetti Carbonara" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Spaghetti Carbonara</h3>
+        <p class="card-desc">Creamy, indulgent pasta tossed with tender chicken and earthy mushrooms.</p>
+        <div class="card-footer">
+          <span class="card-price">RM13.00</span>
+          <button class="order-btn" onclick="showOrderModal('Spaghetti Carbonara')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600&q=80" alt="French Fries" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">French Fries</h3>
+        <p class="card-desc">Crispy, golden fries seasoned to perfection — perfect as a snack or side.</p>
+        <div class="card-footer">
+          <span class="card-price">RM5.00</span>
+          <button class="order-btn" onclick="showOrderModal('French Fries')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Iced Lemon Tea" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Iced Lemon Tea</h3>
+        <p class="card-desc">Chilled, refreshing lemon tea served with fresh lemon slices over ice.</p>
+        <div class="card-footer">
+          <span class="card-price">RM3.50</span>
+          <button class="order-btn" onclick="showOrderModal('Iced Lemon Tea')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMBOS -->
+<section id="combos">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">More Value</span>
+    <h2 class="section-title">Combo <em>Meals</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="combo-tabs">
+    <button class="combo-tab active" onclick="switchTab('student',this)">🎓 Student</button>
+    <button class="combo-tab" onclick="switchTab('value',this)">💛 Value</button>
+    <button class="combo-tab" onclick="switchTab('family',this)">👨‍👩‍👧 Family</button>
+    <button class="combo-tab" onclick="switchTab('special',this)">🔥 Special</button>
+  </div>
+
+  <!-- STUDENT -->
+  <div id="panel-student" class="combo-panel active">
+    <div class="combo-grid">
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Student Set A" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">🎓</span><h3 class="combo-name">Student Set A</h3></div>
+          <ul class="combo-items"><li>Chicken Burger</li><li>French Fries</li><li>Iced Lemon Tea</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM10.00</span><button class="order-btn" onclick="showOrderModal('Student Set A')">Order Now</button></div>
+        </div>
+      </div>
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80" alt="Student Set B" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">🎓</span><h3 class="combo-name">Student Set B</h3></div>
+          <ul class="combo-items"><li>Spaghetti Bolognese</li><li>Garlic Bread</li><li>Iced Lemon Tea</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM12.00</span><button class="order-btn" onclick="showOrderModal('Student Set B')">Order Now</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUE -->
+  <div id="panel-value" class="combo-panel">
+    <div class="combo-grid">
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Value Set 1" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">💛</span><h3 class="combo-name">Value Set 1</h3></div>
+          <ul class="combo-items"><li>Chicken Chop</li><li>Fries</li><li>Iced Lemon Tea</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM15.00</span><button class="order-btn" onclick="showOrderModal('Value Set 1')">Order Now</button></div>
+        </div>
+      </div>
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1544982503-9f984c14501a?w=600&q=80" alt="Value Set 2" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">💛</span><h3 class="combo-name">Value Set 2</h3></div>
+          <ul class="combo-items"><li>Fish &amp; Chips</li><li>Coleslaw</li><li>Lemon Tea</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM18.00</span><button class="order-btn" onclick="showOrderModal('Value Set 2')">Order Now</button></div>
+        </div>
+      </div>
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1504973960431-1c467e159aa4?w=600&q=80" alt="Value Set 3" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">💛</span><h3 class="combo-name">Value Set 3</h3></div>
+          <ul class="combo-items"><li>Lamb Chop</li><li>Fries</li><li>Chocolate Milkshake</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM20.00</span><button class="order-btn" onclick="showOrderModal('Value Set 3')">Order Now</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAMILY -->
+  <div id="panel-family" class="combo-panel">
+    <div class="combo-grid">
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Family Platter A" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">👨‍👩‍👧</span><h3 class="combo-name">Family Platter A</h3></div>
+          <ul class="combo-items"><li>2× Chicken Chop</li><li>1× Spaghetti Carbonara</li><li>Fries</li><li>2 Drinks</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM35.00</span><button class="order-btn" onclick="showOrderModal('Family Platter A')">Order Now</button></div>
+        </div>
+      </div>
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Family Platter B" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">👨‍👩‍👧</span><h3 class="combo-name">Family Platter B</h3></div>
+          <ul class="combo-items"><li>1× Lamb Chop</li><li>1× Fish &amp; Chips</li><li>1× Chicken Burger</li><li>Fries</li><li>3 Drinks</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM45.00</span><button class="order-btn" onclick="showOrderModal('Family Platter B')">Order Now</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECIAL -->
+  <div id="panel-special" class="combo-panel">
+    <div class="combo-grid">
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600&q=80" alt="Western Feast Combo" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">🔥</span><h3 class="combo-name">Western Feast Combo</h3></div>
+          <ul class="combo-items"><li>Chicken Chop</li><li>Spaghetti Carbonara</li><li>Fries</li><li>Iced Lemon Tea</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM25.00</span><button class="order-btn" onclick="showOrderModal('Western Feast Combo')">Order Now</button></div>
+        </div>
+      </div>
+      <div class="combo-card reveal">
+        <div class="combo-card-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Cheese Lover Combo" loading="lazy"/>
+        </div>
+        <div class="combo-card-body">
+          <div class="combo-header"><span class="combo-icon">🧀</span><h3 class="combo-name">Cheese Lover Combo</h3></div>
+          <ul class="combo-items"><li>Cheesy Wedges</li><li>Chicken Burger</li><li>Chocolate Milkshake</li></ul>
+          <div class="combo-footer"><span class="combo-price">RM16.00</span><button class="order-btn" onclick="showOrderModal('Cheese Lover Combo')">Order Now</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Western Delight Café interior" loading="lazy"/>
+      <div class="about-visual-overlay"></div>
+    </div>
+    <div class="about-text reveal">
+      <h2>Our <em>Story</em></h2>
+      <p>Western Delight Café was established with a simple dream: to bring delicious Western food to everyone at prices they can enjoy. We believe a great meal shouldn't cost a fortune.</p>
+      <p>We are committed to serving fresh, high-quality meals and excellent customer service — every single day. Come in, sit down, and enjoy the warmth.</p>
+      <div class="about-values">
+        <div class="about-val"><div class="about-val-icon">🌿</div> Fresh Ingredients</div>
+        <div class="about-val"><div class="about-val-icon">❤️</div> Made with Love</div>
+        <div class="about-val"><div class="about-val-icon">💰</div> Affordable</div>
+        <div class="about-val"><div class="about-val-icon">⭐</div> Quality First</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Get In Touch</span>
+    <h2 class="section-title">Find <em>Us</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <h3>Visit Western Delight Café</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail"><h4>Phone</h4><p>012-11168308</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail"><h4>Email</h4><p>westerndelight@gmail.com</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail"><h4>Address</h4><p>Ipoh, Perak, Malaysia</p></div>
+      </div>
+      <div class="contact-map">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80" alt="Ipoh Malaysia location" loading="lazy" style="object-position:center"/>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Ahmad Bin Ali"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="e.g. 011-2345 6789"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Reservation, inquiry, feedback..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="showOrderModal('your enquiry')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Western Delight Café</span>
+  <p>© 2026 Western Delight Café. All Rights Reserved.</p>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Thank You!</h3>
+    <p id="modalMsg">Your order has been received. We'll prepare it fresh just for you!</p>
+    <button class="modal-close" onclick="closeModal()">Wonderful!</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
